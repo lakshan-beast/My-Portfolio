@@ -275,7 +275,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiCopy } from "react-icons/fi";
-import heroCutoutImg from "/public/hero.webp";
+import heroCutoutImg from "/hero.webp";
 import { OWNER_INFO } from "../data/portfolioData";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 

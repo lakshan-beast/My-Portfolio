@@ -360,8 +360,8 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
   return (
     <footer id="contact" className="relative mt-10">
       {/* Overlapping Architectural Cutout Straddling White Canvas & Dark Charcoal */}
-      <div className="max-w-[1360px] mx-auto px-6 md:px-12 relative z-20 -mb-16 md:-mb-20">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+      <div className="max-w-full mx-auto px-6 md:px-12 relative z-20 -mb-16 md:-mb-20">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <div className="pb-4 md:pb-24">
             <p className="text-[10px] tracking-[0.22em] uppercase text-neutral-400 mb-2">
               START A CONVERSATION
@@ -411,7 +411,7 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
 
       {/* Dark Charcoal Footer Block */}
       <div className="bg-charcoal text-paper pt-28 pb-12 px-6 md:px-12">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-white/15 text-[10px] tracking-[0.18em] uppercase">
             <div>
               <p className="text-white/40 mb-3">STUDIO</p>
