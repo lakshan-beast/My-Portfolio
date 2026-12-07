@@ -351,133 +351,383 @@
 //   );
 // }
 
-import { motion } from "framer-motion";
-import { Link } from "react-router";
-import { FiArrowUpRight, FiArrowRight, FiZap } from "react-icons/fi";
+// import { motion } from "framer-motion";
+// import { Link } from "react-router";
+// import { FiArrowUpRight, FiArrowRight, FiZap } from "react-icons/fi";
 
-const container = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12 },
-  },
-};
+// const container = {
+//   hidden: {},
+//   visible: {
+//     transition: { staggerChildren: 0.12 },
+//   },
+// };
 
-const item = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+// const item = {
+//   hidden: { opacity: 0, y: 30 },
+//   visible: {
+//     opacity: 1,
+//     y: 0,
+//     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+//   },
+// };
 
-export default function Projects() {
+// export default function Projects() {
+//   return (
+//     <section
+//       id="projects"
+//       className="relative bg-white/5 rounded-4xl px-5 py-24 text-paper sm:px-10 lg:px-[5%] lg:py-32">
+//       <div className="mx-auto max-w-[1400px]">
+//         <motion.div
+//           variants={container}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.2 }}
+//           className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
+//           <div>
+//             <motion.p
+//               variants={item}
+//               className="mb-4 text-sm tracking-[0.25em] text-muted uppercase">
+//               Selected Work
+//             </motion.p>
+
+//             <motion.h2
+//               variants={item}
+//               className="font-display text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+//               Featured
+//               <span className="text-violet-brand">.</span>
+//             </motion.h2>
+//           </div>
+
+//           <motion.p
+//             variants={item}
+//             className="max-w-sm text-sm leading-tight font-primary text-muted">
+//             A selection of products, client work and experiments — built with
+//             React, Tailwind CSS and Motion.
+//           </motion.p>
+//         </motion.div>
+
+//         {/* Featured SyncXel card */}
+//         <motion.a
+//           variants={item}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.2 }}
+//           href="https://syncxel.vercel.app"
+//           target="_blank"
+//           rel="noreferrer"
+//           className="group relative mt-12 block overflow-hidden rounded-3xl border border-violet-brand/25 bg-gradient-to-br from-violet-brand/[0.12] via-white/[0.03] to-transparent p-6 transition hover:border-violet-brand/30 lg:p-12">
+//           <div className="pointer-events-none absolute -top-24 -right-24 size-92 rounded-full bg-violet-brand/20 blur-3xl" />
+
+//           <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+//             <div className="max-w-2xl">
+//               <span className="inline-flex items-center gap-2 rounded-full border border-violet-brand/30 bg-violet-brand/10 px-3.5 py-1.5 text-xs tracking-wide text-violet-soft">
+//                 <FiZap aria-hidden="true" />
+//                 Founder & Frontend Engineer
+//               </span>
+
+//               <h3 className="mt-3 font-display text-4xl font-bold sm:text-5xl lg:text-6xl">
+//                 SyncXel
+//               </h3>
+
+//               <p className="mt-3 text-base leading-tight font-primary text-muted sm:text-base">
+//                 A component library platform offering reusable React, Tailwind
+//                 CSS and Motion UI components. I designed and built the platform
+//                 from the ground up — including the component system, previews
+//                 and UI packs.
+//               </p>
+
+//               <div className="mt-3 flex flex-wrap gap-1.5">
+//                 {["React", "Tailwind CSS", "Motion", "Firebase", "Vercel"].map(
+//                   (tech) => (
+//                     <span
+//                       key={tech}
+//                       className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-muted">
+//                       {tech}
+//                     </span>
+//                   ),
+//                 )}
+//               </div>
+//             </div>
+
+//             <div className="flex shrink-0 items-center gap-2">
+//               <span className="inline-flex items-center gap-2 rounded-full bg-violet-brand px-6 py-3.5 text-sm font-semibold text-white transition group-hover:bg-violet-soft">
+//                 Visit SyncXel
+//                 <FiArrowUpRight
+//                   aria-hidden="true"
+//                   className="transition group-hover:translate-x-1 group-hover:-translate-y-1"
+//                 />
+//               </span>
+//             </div>
+//           </div>
+//         </motion.a>
+
+//         {/* View all projects */}
+//         <motion.div
+//           variants={item}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.3 }}
+//           className="mt-10 flex justify-center font-primary">
+//           <Link
+//             to="/projects"
+//             className="group inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-3.5 text-sm transition hover:border-violet-brand/60 hover:text-violet-soft/50">
+//             View all projects
+//             <FiArrowRight
+//               aria-hidden="true"
+//               className="transition group-hover:translate-x-1"
+//             />
+//           </Link>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
+
+import { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiArrowUpRight,
+  FiLayers,
+} from "react-icons/fi";
+import { PROJECTS } from "../data/portfolioData";
+import { EditorialReveal, EDITORIAL_EASE } from "./MotionPrimitives";
+
+export default function Projects({ onSelectCaseStudy, onCursorChange }) {
+  const [activeGroup, setActiveGroup] = useState("ALL");
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const filteredProjects = useMemo(() => {
+    if (activeGroup === "ALL") return PROJECTS;
+    return PROJECTS.filter((p) => p.group === activeGroup);
+  }, [activeGroup]);
+
+  const total = filteredProjects.length;
+  const active = filteredProjects[currentIndex % total];
+  const prev = filteredProjects[(currentIndex - 1 + total) % total];
+  const next = filteredProjects[(currentIndex + 1) % total];
+
+  const handleGroupChange = (group) => {
+    setActiveGroup(group);
+    setCurrentIndex(0);
+  };
+
+  const handleNext = () => setCurrentIndex((prevIdx) => (prevIdx + 1) % total);
+  const handlePrev = () =>
+    setCurrentIndex((prevIdx) => (prevIdx - 1 + total) % total);
+
+  const categories = [
+    { key: "ALL", label: `ALL (${String(PROJECTS.length).padStart(2, "0")})` },
+    { key: "SYNCXEL", label: "SYNCXEL STUDIO" },
+    { key: "CLIENT", label: "CLIENT WORK" },
+    { key: "PLATFORM", label: "PLATFORM & LABS" },
+  ];
+
+  const renderPlate = (project, isCenter = false) => (
+    <div className="border border-ink bg-mist p-5 sm:p-7 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
+      <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-neutral-500 z-10">
+        <span>{project.codeTag}</span>
+        <span className="font-semibold text-ink">{project.id}</span>
+      </div>
+
+      {/* Real B&W Screenshot or Editorial Typographic Plate */}
+      {project.image ? (
+        <div className="my-3 relative flex-1 overflow-hidden border border-hairline bg-paper">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover object-top grayscale contrast-125 group-hover:scale-[1.03] transition-transform duration-500"
+          />
+        </div>
+      ) : (
+        <div className="my-3 flex-1 border border-ink bg-charcoal text-paper p-5 flex flex-col justify-between">
+          <span className="text-[8px] tracking-[0.24em] uppercase text-white/45">
+            ARCHITECTURAL BUILD // {project.year}
+          </span>
+          <div>
+            <div className="font-display font-bold text-lg sm:text-2xl uppercase tracking-tight leading-tight">
+              {project.plateHeadline}
+            </div>
+            <div className="text-[11px] text-white/65 mt-1">
+              {project.plateSub}
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-white/70 pt-2 border-t border-white/15">
+            <span>{project.group}</span>
+            <span>LIGHTHOUSE 99+</span>
+          </div>
+        </div>
+      )}
+
+      <div className="flex items-center justify-between text-[9px] tracking-[0.18em] uppercase font-semibold z-10">
+        <span>{project.title}</span>
+        {isCenter && (
+          <span className="inline-flex items-center gap-1 underline underline-offset-4">
+            INSPECT CASE STUDY <FiArrowUpRight />
+          </span>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <section
-      id="projects"
-      className="relative bg-white/5 rounded-4xl px-5 py-24 text-paper sm:px-10 lg:px-[5%] lg:py-32">
-      <div className="mx-auto max-w-[1400px]">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
+      id="work"
+      className="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24 border-b border-hairline">
+      <EditorialReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p className="text-[10px] tracking-[0.24em] uppercase text-neutral-400 mb-2">
+            SELECTED ARCHIVE · 2025–2026
+          </p>
+          <h2 className="font-display font-bold text-3xl md:text-5xl tracking-[-0.03em] uppercase">
+            OUR COLLECTIONS
+          </h2>
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat.key}
+              onClick={() => handleGroupChange(cat.key)}
+              className={`px-3.5 py-1.5 text-[10px] tracking-[0.18em] uppercase border transition ${
+                activeGroup === cat.key
+                  ? "border-ink bg-ink text-paper font-semibold"
+                  : "border-hairline text-neutral-600 hover:border-ink"
+              }`}>
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </EditorialReveal>
+
+      {/* 3-Stage Editorial Showcase (Prev Faded / Active Center / Next Faded) */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-8">
+        {/* Left Ghost Preview */}
+        <div
+          onClick={handlePrev}
+          onMouseEnter={() => onCursorChange("PREV ←")}
+          onMouseLeave={() => onCursorChange("")}
+          className="hidden md:block md:col-span-3 cursor-pointer opacity-30 hover:opacity-65 transition duration-300 scale-95">
+          {renderPlate(prev, false)}
+          <p className="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mt-2 text-center truncate">
+            ← {prev.title}
+          </p>
+        </div>
+
+        {/* Center Active Showcase */}
+        <div
+          onClick={() => onSelectCaseStudy(active)}
+          onMouseEnter={() => onCursorChange("VIEW CASE ↗")}
+          onMouseLeave={() => onCursorChange("")}
+          className="md:col-span-6 cursor-pointer">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.32, ease: EDITORIAL_EASE }}>
+              {renderPlate(active, true)}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Right Ghost Preview */}
+        <div
+          onClick={handleNext}
+          onMouseEnter={() => onCursorChange("NEXT →")}
+          onMouseLeave={() => onCursorChange("")}
+          className="hidden md:block md:col-span-3 cursor-pointer opacity-30 hover:opacity-65 transition duration-300 scale-95">
+          {renderPlate(next, false)}
+          <p className="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mt-2 text-center truncate">
+            {next.title} →
+          </p>
+        </div>
+      </div>
+
+      {/* JUUN.J 2x2 Editorial Metadata Spec Grid */}
+      <div className="max-w-2xl mx-auto mt-8 border-t border-b border-hairline py-6">
+        <div className="grid grid-cols-2 gap-y-5 gap-x-8 text-left">
           <div>
-            <motion.p
-              variants={item}
-              className="mb-4 text-sm tracking-[0.25em] text-muted uppercase">
-              Selected Work
-            </motion.p>
-
-            <motion.h2
-              variants={item}
-              className="font-display text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-              Featured
-              <span className="text-violet-brand">.</span>
-            </motion.h2>
+            <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+              PROJECT
+            </p>
+            <p className="font-display font-bold text-lg sm:text-xl uppercase tracking-tight text-ink">
+              {active.title}
+            </p>
           </div>
-
-          <motion.p
-            variants={item}
-            className="max-w-sm text-sm leading-tight font-primary text-muted">
-            A selection of products, client work and experiments — built with
-            React, Tailwind CSS and Motion.
-          </motion.p>
-        </motion.div>
-
-        {/* Featured SyncXel card */}
-        <motion.a
-          variants={item}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          href="https://syncxel.vercel.app"
-          target="_blank"
-          rel="noreferrer"
-          className="group relative mt-12 block overflow-hidden rounded-3xl border border-violet-brand/25 bg-gradient-to-br from-violet-brand/[0.12] via-white/[0.03] to-transparent p-6 transition hover:border-violet-brand/30 lg:p-12">
-          <div className="pointer-events-none absolute -top-24 -right-24 size-92 rounded-full bg-violet-brand/20 blur-3xl" />
-
-          <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-violet-brand/30 bg-violet-brand/10 px-3.5 py-1.5 text-xs tracking-wide text-violet-soft">
-                <FiZap aria-hidden="true" />
-                Founder & Frontend Engineer
-              </span>
-
-              <h3 className="mt-3 font-display text-4xl font-bold sm:text-5xl lg:text-6xl">
-                SyncXel
-              </h3>
-
-              <p className="mt-3 text-base leading-tight font-primary text-muted sm:text-base">
-                A component library platform offering reusable React, Tailwind
-                CSS and Motion UI components. I designed and built the platform
-                from the ground up — including the component system, previews
-                and UI packs.
-              </p>
-
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {["React", "Tailwind CSS", "Motion", "Firebase", "Vercel"].map(
-                  (tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-muted">
-                      {tech}
-                    </span>
-                  ),
-                )}
-              </div>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full bg-violet-brand px-6 py-3.5 text-sm font-semibold text-white transition group-hover:bg-violet-soft">
-                Visit SyncXel
-                <FiArrowUpRight
-                  aria-hidden="true"
-                  className="transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </span>
+          <div>
+            <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+              CATEGORY
+            </p>
+            <p className="text-xs sm:text-sm font-medium text-ink">
+              {active.category}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+              EDITION / STACK
+            </p>
+            <p className="text-xs sm:text-sm text-neutral-700">
+              {active.stack}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+              ACCESS
+            </p>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] font-semibold tracking-[0.14em] uppercase">
+              <button
+                onClick={() => onSelectCaseStudy(active)}
+                className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-60 transition">
+                <FiLayers /> CASE STUDY
+              </button>
+              <a
+                href={active.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-neutral-600 hover:text-ink transition">
+                LIVE <FiArrowUpRight />
+              </a>
+              <a
+                href={active.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-neutral-500 hover:text-ink transition">
+                CODE <FiArrowUpRight />
+              </a>
             </div>
           </div>
-        </motion.a>
+        </div>
 
-        {/* View all projects */}
-        <motion.div
-          variants={item}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="mt-10 flex justify-center font-primary">
-          <Link
-            to="/projects"
-            className="group inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-3.5 text-sm transition hover:border-violet-brand/60 hover:text-violet-soft/50">
-            View all projects
-            <FiArrowRight
-              aria-hidden="true"
-              className="transition group-hover:translate-x-1"
-            />
-          </Link>
-        </motion.div>
+        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-5 pt-4 border-t border-hairline">
+          {active.summary}
+        </p>
+      </div>
+
+      {/* JUUN.J Pagination Bar (← 01 / 08 →) */}
+      <div className="flex items-center justify-center gap-8 mt-8">
+        <button
+          onClick={handlePrev}
+          aria-label="Previous Project"
+          className="w-10 h-10 border border-hairline hover:border-ink flex items-center justify-center text-sm transition">
+          <FiArrowLeft />
+        </button>
+        <div className="font-display text-sm tracking-[0.25em] font-semibold">
+          <span>{String((currentIndex % total) + 1).padStart(2, "0")}</span>{" "}
+          <span className="text-neutral-300">/</span>{" "}
+          <span className="text-neutral-400">
+            {String(total).padStart(2, "0")}
+          </span>
+        </div>
+        <button
+          onClick={handleNext}
+          aria-label="Next Project"
+          className="w-10 h-10 border border-hairline hover:border-ink flex items-center justify-center text-sm transition">
+          <FiArrowRight />
+        </button>
       </div>
     </section>
   );

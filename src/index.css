@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Exo:wght@600;700;800;900&family=Huninn:wght@400;500&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Exo:wght@600;700;800;900&family=Huninn:wght@400;500&display=swap");
 
 @import "tailwindcss";
 
@@ -67,7 +67,7 @@ body {
   color: white;
 }
 
-/* Modern Minimal Custom Scrollbar */
+/* Modern Minimal Custom Scrollbar 
 ::-webkit-scrollbar {
   width: 3px;
 }
@@ -84,4 +84,54 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-paper);
+} */
+
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --color-ink: #0A0A0A;
+  --color-charcoal: #111111;
+  --color-paper: #FFFFFF;
+  --color-mist: #F6F6F6;
+  --color-hairline: #E5E5E5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+  }
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #0A0A0A;
+}
+
+/* Hero Portrait Bottom Fade into White Canvas */
+.hero-fade-mask {
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 64%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 64%, rgba(0, 0, 0, 0) 100%);
 }

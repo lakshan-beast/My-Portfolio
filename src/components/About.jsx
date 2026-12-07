@@ -619,271 +619,376 @@
 //   );
 // }
 
-import { motion } from "framer-motion";
-import {
-  FiArrowUpRight,
-  FiGithub,
-  FiMapPin,
-  FiClock,
-  FiZap,
-  FiBookOpen,
-} from "react-icons/fi";
-import AboutImage from "/hero.webp";
+// import { motion } from "framer-motion";
+// import {
+//   FiArrowUpRight,
+//   FiGithub,
+//   FiMapPin,
+//   FiClock,
+//   FiZap,
+//   FiBookOpen,
+// } from "react-icons/fi";
+// import AboutImage from "/hero.webp";
 
-const container = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.1,
-    },
-  },
-};
+// const container = {
+//   hidden: {},
+//   visible: {
+//     transition: {
+//       staggerChildren: 0.08,
+//       delayChildren: 0.1,
+//     },
+//   },
+// };
 
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
+// const item = {
+//   hidden: { opacity: 0, y: 28 },
+//   visible: {
+//     opacity: 1,
+//     y: 0,
+//     transition: {
+//       duration: 0.7,
+//       ease: [0.22, 1, 0.36, 1],
+//     },
+//   },
+// };
 
-const focusAreas = [
-  "UI Engineering",
-  "Component Systems",
-  "Performance",
-  "Motion Design",
-];
+// const focusAreas = [
+//   "UI Engineering",
+//   "Component Systems",
+//   "Performance",
+//   "Motion Design",
+// ];
 
-const learning = [
-  "Next.js",
-  "Advanced TypeScript",
-  "Motion choreography",
-  "Accessibility",
-];
+// const learning = [
+//   "Next.js",
+//   "Advanced TypeScript",
+//   "Motion choreography",
+//   "Accessibility",
+// ];
+
+// export default function About() {
+//   return (
+//     <section
+//       id="about"
+//       className="relative bg-white/5 px-5 py-24 text-paper sm:px-10 lg:px-[5%] lg:py-32 rounded-4xl">
+//       <div className="mx-auto max-w-[1400px]">
+//         {/* Heading */}
+//         <motion.div
+//           variants={container}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.2 }}>
+//           <motion.p
+//             variants={item}
+//             className="mb-4 text-sm tracking-[0.25em] text-muted uppercase">
+//             About Me
+//           </motion.p>
+
+//           <motion.h2
+//             variants={item}
+//             className="font-display text-4xl leading-tight font-extrabold sm:text-5xl lg:text-6xl">
+//             Engineer by craft.
+//             <br />
+//             <span className="text-violet-brand">Creator by habit.</span>
+//           </motion.h2>
+
+//           <motion.div
+//             variants={item}
+//             className="mt-3 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs tracking-wide font-primary">
+//             <span className="size-2 rounded-full bg-violet-brand" />
+//             Frontend Developer · Founder of SyncXel
+//           </motion.div>
+//         </motion.div>
+
+//         {/* Bento grid */}
+//         <motion.div
+//           variants={container}
+//           initial="hidden"
+//           whileInView="visible"
+//           viewport={{ once: true, amount: 0.15 }}
+//           className="mt-6 grid grid-cols-1 gap-3 lg:gap-5 md:grid-cols-6 font-primary">
+//           {/* Bio */}
+//           <motion.div
+//             variants={item}
+//             className="rounded-3xl border border-white/5 bg-white/4 p-7 backdrop-blur-md md:col-span-4 lg:p-9">
+//             <p className="text-lg leading-tight text-paper/90 sm:text-xl">
+//               I’m Lakshan, a frontend developer from Sri Lanka building clean,
+//               fast and interactive web interfaces with React, Tailwind CSS and
+//               Motion.
+//             </p>
+
+//             <p className="mt-5 text-base leading-tight text-muted">
+//               I’m the founder of{" "}
+//               <a
+//                 href="https://syncxel.vercel.app"
+//                 target="_blank"
+//                 rel="noreferrer"
+//                 className="font-semibold text-violet-soft underline-offset-4 transition hover:underline">
+//                 SyncXel
+//               </a>
+//               , where I design and build modern, reusable UI components for
+//               developers.
+//             </p>
+
+//             <p className="mt-5 text-base leading-tight text-muted">
+//               I work remotely with clients and teams worldwide, focusing on
+//               detail, performance and a smooth user experience.
+//             </p>
+
+//             <div className="mt-7 flex flex-wrap gap-1">
+//               {focusAreas.map((area) => (
+//                 <motion.span
+//                   key={area}
+//                   initial={{ opacity: 0, x: -16 }}
+//                   whileInView={{ opacity: 1, x: 0 }}
+//                   transition={{ duration: 0.3, delay: 0.2, ease: "easeInOut" }}
+//                   className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-muted transition hover:border-violet-brand hover:text-violet-soft">
+//                   {area}
+//                 </motion.span>
+//               ))}
+//             </div>
+//           </motion.div>
+
+//           {/* Photo */}
+//           <motion.div
+//             variants={item}
+//             className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] md:col-span-2">
+//             <img
+//               src={AboutImage}
+//               alt="Lakshan Sandeepa"
+//               className="h-full min-h-[320px] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+//             />
+
+//             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+
+//             <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-ink/70 px-3.5 py-2 text-xs backdrop-blur-md">
+//               <FiMapPin aria-hidden="true" className="text-violet-brand" />
+//               Sri Lanka · GMT+5:30
+//             </div>
+//           </motion.div>
+
+//           {/* GitHub activity */}
+//           <motion.div
+//             variants={item}
+//             className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:col-span-4 lg:p-8">
+//             <div className="flex items-center justify-between">
+//               <span className="flex items-center gap-2 text-xs tracking-[0.2em] text-muted uppercase">
+//                 <FiGithub aria-hidden="true" />
+//                 GitHub activity
+//               </span>
+
+//               <a
+//                 href="https://github.com/lakshan-beast"
+//                 target="_blank"
+//                 rel="noreferrer"
+//                 className="text-xs text-violet-soft transition hover:text-paper">
+//                 View profile
+//               </a>
+//             </div>
+
+//             <div className="mt-6 overflow-hidden rounded-2xl border border-white/5 bg-ink-soft p-4">
+//               <img
+//                 src="https://ghchart.rshah.org/7C3AED/lakshan-beast"
+//                 alt="GitHub contribution graph"
+//                 loading="lazy"
+//                 decoding="async"
+//                 className="w-full"
+//                 style={{
+//                   filter:
+//                     "invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85)",
+//                 }}
+//               />
+//             </div>
+
+//             <p className="mt-4 text-xs text-muted font-primary leading-tight">
+//               Building in public — components, experiments and client work.
+//             </p>
+//           </motion.div>
+
+//           {/* SyncXel */}
+//           <motion.a
+//             variants={item}
+//             href="https://syncxel.vercel.app"
+//             target="_blank"
+//             rel="noreferrer"
+//             className="group relative overflow-hidden rounded-3xl border border-violet-brand/25 bg-violet-brand/[0.08] p-7 transition hover:border-violet-brand/50 md:col-span-3 lg:p-8 flex flex-col justify-between">
+//             <div>
+//               <div className="flex items-center justify-between">
+//                 <span className="text-xs tracking-[0.2em] text-violet-soft uppercase">
+//                   Currently building
+//                 </span>
+
+//                 <FiArrowUpRight
+//                   aria-hidden="true"
+//                   className="text-violet-soft transition group-hover:translate-x-1 group-hover:-translate-y-1"
+//                 />
+//               </div>
+
+//               <h3 className="mt-5 font-display text-2xl font-bold sm:text-3xl">
+//                 SyncXel
+//               </h3>
+
+//               <p className="mt-3 text-sm leading-tight text-muted font-primary">
+//                 A modern component library offering reusable React, Tailwind CSS
+//                 and Motion UI components for developers.
+//               </p>
+//             </div>
+
+//             <div className="mt-6 flex items-center gap-2 text-xs text-violet-soft">
+//               <FiZap aria-hidden="true" />
+//               Founder & Frontend Engineer
+//             </div>
+//           </motion.a>
+
+//           {/* Now learning */}
+//           <motion.div
+//             variants={item}
+//             className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:col-span-3 lg:p-8">
+//             <span className="flex items-center gap-2 text-xs tracking-[0.2em] text-muted uppercase">
+//               <FiBookOpen aria-hidden="true" /> Now learning
+//             </span>
+
+//             <div className="mt-5 flex flex-col gap-1.5">
+//               {learning.map((topic) => (
+//                 <div
+//                   key={topic}
+//                   className="flex items-center gap-3 rounded-r-xl rounded-l-sm border border-white/8 bg-white/3 px-4 py-3 text-sm">
+//                   <span className="size-1.5 rounded-full bg-violet-brand  animate-pulse" />
+//                   {topic}
+//                 </div>
+//               ))}
+//             </div>
+//           </motion.div>
+
+//           {/* Availability + CTA */}
+//           <motion.div
+//             variants={item}
+//             className="flex flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:col-span-2 lg:p-8">
+//             <div>
+//               <span className="flex items-center gap-2 text-xs tracking-[0.2em] text-muted uppercase">
+//                 <FiClock />
+//                 Availability
+//               </span>
+
+//               <p className="mt-4 text-sm text-paper/90 leading-tight font-primary">
+//                 Open to remote frontend roles, freelance projects and
+//                 collaborations worldwide.
+//               </p>
+//             </div>
+
+//             <a
+//               href="#contact"
+//               className="group mt-8 inline-flex items-center justify-between rounded-full bg-violet-brand px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-violet-soft">
+//               Let’s build something
+//               <FiArrowUpRight className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+//             </a>
+//           </motion.div>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
+
+import { OWNER_INFO } from "../data/portfolioData";
+import { EditorialReveal } from "./MotionPrimitives";
 
 export default function About() {
+  const skills = [
+    "React.js",
+    "Next.js",
+    "TypeScript",
+    "JavaScript ES6+",
+    "Tailwind CSS v4",
+    "Framer Motion",
+    "Supabase",
+    "Firebase",
+    "REST APIs",
+    "Figma",
+    "Git & GitHub",
+    "Vercel",
+  ];
+
   return (
     <section
       id="about"
-      className="relative bg-white/5 px-5 py-24 text-paper sm:px-10 lg:px-[5%] lg:py-32 rounded-4xl">
-      <div className="mx-auto max-w-[1400px]">
-        {/* Heading */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}>
-          <motion.p
-            variants={item}
-            className="mb-4 text-sm tracking-[0.25em] text-muted uppercase">
-            About Me
-          </motion.p>
-
-          <motion.h2
-            variants={item}
-            className="font-display text-4xl leading-tight font-extrabold sm:text-5xl lg:text-6xl">
-            Engineer by craft.
-            <br />
-            <span className="text-violet-brand">Creator by habit.</span>
-          </motion.h2>
-
-          <motion.div
-            variants={item}
-            className="mt-3 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs tracking-wide font-primary">
-            <span className="size-2 rounded-full bg-violet-brand" />
-            Frontend Developer · Founder of SyncXel
-          </motion.div>
-        </motion.div>
-
-        {/* Bento grid */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="mt-6 grid grid-cols-1 gap-3 lg:gap-5 md:grid-cols-6 font-primary">
-          {/* Bio */}
-          <motion.div
-            variants={item}
-            className="rounded-3xl border border-white/5 bg-white/4 p-7 backdrop-blur-md md:col-span-4 lg:p-9">
-            <p className="text-lg leading-tight text-paper/90 sm:text-xl">
-              I’m Lakshan, a frontend developer from Sri Lanka building clean,
-              fast and interactive web interfaces with React, Tailwind CSS and
-              Motion.
-            </p>
-
-            <p className="mt-5 text-base leading-tight text-muted">
-              I’m the founder of{" "}
-              <a
-                href="https://syncxel.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-violet-soft underline-offset-4 transition hover:underline">
-                SyncXel
-              </a>
-              , where I design and build modern, reusable UI components for
-              developers.
-            </p>
-
-            <p className="mt-5 text-base leading-tight text-muted">
-              I work remotely with clients and teams worldwide, focusing on
-              detail, performance and a smooth user experience.
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-1">
-              {focusAreas.map((area) => (
-                <motion.span
-                  key={area}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.2, ease: "easeInOut" }}
-                  className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-muted transition hover:border-violet-brand hover:text-violet-soft">
-                  {area}
-                </motion.span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Photo */}
-          <motion.div
-            variants={item}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] md:col-span-2">
-            <img
-              src={AboutImage}
-              alt="Lakshan Sandeepa"
-              className="h-full min-h-[320px] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-
-            <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-ink/70 px-3.5 py-2 text-xs backdrop-blur-md">
-              <FiMapPin aria-hidden="true" className="text-violet-brand" />
-              Sri Lanka · GMT+5:30
-            </div>
-          </motion.div>
-
-          {/* GitHub activity */}
-          <motion.div
-            variants={item}
-            className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:col-span-4 lg:p-8">
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 text-xs tracking-[0.2em] text-muted uppercase">
-                <FiGithub aria-hidden="true" />
-                GitHub activity
+      className="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24 border-b border-hairline">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+        {/* Asymmetric Editorial Stats & Studio Collage */}
+        <EditorialReveal className="md:col-span-6">
+          <div className="grid grid-cols-12 gap-3 items-end">
+            <div className="col-span-7 border border-ink bg-mist p-5 sm:p-6 aspect-[4/5] flex flex-col justify-between">
+              <span className="text-[9px] tracking-[0.22em] uppercase text-neutral-400">
+                01 // ENGINEERING DISCIPLINE
               </span>
-
-              <a
-                href="https://github.com/lakshan-beast"
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs text-violet-soft transition hover:text-paper">
-                View profile
-              </a>
-            </div>
-
-            <div className="mt-6 overflow-hidden rounded-2xl border border-white/5 bg-ink-soft p-4">
-              <img
-                src="https://ghchart.rshah.org/7C3AED/lakshan-beast"
-                alt="GitHub contribution graph"
-                loading="lazy"
-                decoding="async"
-                className="w-full"
-                style={{
-                  filter:
-                    "invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85)",
-                }}
-              />
-            </div>
-
-            <p className="mt-4 text-xs text-muted font-primary leading-tight">
-              Building in public — components, experiments and client work.
-            </p>
-          </motion.div>
-
-          {/* SyncXel */}
-          <motion.a
-            variants={item}
-            href="https://syncxel.vercel.app"
-            target="_blank"
-            rel="noreferrer"
-            className="group relative overflow-hidden rounded-3xl border border-violet-brand/25 bg-violet-brand/[0.08] p-7 transition hover:border-violet-brand/50 md:col-span-3 lg:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs tracking-[0.2em] text-violet-soft uppercase">
-                  Currently building
-                </span>
-
-                <FiArrowUpRight
-                  aria-hidden="true"
-                  className="text-violet-soft transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </div>
-
-              <h3 className="mt-5 font-display text-2xl font-bold sm:text-3xl">
-                SyncXel
-              </h3>
-
-              <p className="mt-3 text-sm leading-tight text-muted font-primary">
-                A modern component library offering reusable React, Tailwind CSS
-                and Motion UI components for developers.
-              </p>
-            </div>
-
-            <div className="mt-6 flex items-center gap-2 text-xs text-violet-soft">
-              <FiZap aria-hidden="true" />
-              Founder & Frontend Engineer
-            </div>
-          </motion.a>
-
-          {/* Now learning */}
-          <motion.div
-            variants={item}
-            className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:col-span-3 lg:p-8">
-            <span className="flex items-center gap-2 text-xs tracking-[0.2em] text-muted uppercase">
-              <FiBookOpen aria-hidden="true" /> Now learning
-            </span>
-
-            <div className="mt-5 flex flex-col gap-1.5">
-              {learning.map((topic) => (
-                <div
-                  key={topic}
-                  className="flex items-center gap-3 rounded-r-xl rounded-l-sm border border-white/8 bg-white/3 px-4 py-3 text-sm">
-                  <span className="size-1.5 rounded-full bg-violet-brand  animate-pulse" />
-                  {topic}
+              <div>
+                <div className="font-display text-4xl sm:text-5xl font-bold leading-none mb-2">
+                  99+
                 </div>
-              ))}
+                <p className="text-[11px] sm:text-xs text-neutral-600 leading-relaxed">
+                  Lighthouse performance standard across responsive viewports
+                  with 60fps Framer Motion choreography.
+                </p>
+              </div>
+              <div className="border-t border-hairline pt-3 text-[9px] tracking-[0.18em] uppercase font-semibold">
+                {OWNER_INFO.location}
+              </div>
             </div>
-          </motion.div>
 
-          {/* Availability + CTA */}
-          <motion.div
-            variants={item}
-            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-7 md:col-span-2 lg:p-8">
-            <div>
-              <span className="flex items-center gap-2 text-xs tracking-[0.2em] text-muted uppercase">
-                <FiClock />
-                Availability
+            <div className="col-span-5 space-y-3">
+              <div className="border border-ink bg-charcoal text-paper p-4 sm:p-5 aspect-square flex flex-col justify-between">
+                <span className="text-[9px] tracking-[0.2em] text-white/50 uppercase">
+                  FOUNDER
+                </span>
+                <div className="font-display text-lg sm:text-xl font-bold leading-tight uppercase">
+                  SYNCXEL STUDIO
+                </div>
+              </div>
+              <div className="border border-hairline bg-mist p-4 sm:p-5 aspect-[4/3] flex flex-col justify-between">
+                <span className="text-[9px] tracking-[0.2em] text-neutral-400 uppercase">
+                  FOCUS
+                </span>
+                <p className="text-[11px] font-medium leading-snug">
+                  UI Systems · Web Apps · Interactive Motion
+                </p>
+              </div>
+            </div>
+          </div>
+        </EditorialReveal>
+
+        {/* Narrative */}
+        <EditorialReveal delay={0.12} className="md:col-span-6 space-y-5">
+          <p className="text-[10px] tracking-[0.24em] uppercase text-neutral-400">
+            KNOW LAKSHAN
+          </p>
+          <h2 className="font-display font-bold text-3xl md:text-5xl tracking-[-0.03em] uppercase leading-[0.98]">
+            ENGINEER BY CRAFT.
+            <br />
+            CREATOR BY HABIT.
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            Self-taught frontend developer and UI architect focused on stripping
+            away visual noise until only deliberate structure, crisp typography,
+            and tactile motion remain.
+          </p>
+          <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            Through{" "}
+            <strong className="text-ink font-semibold">
+              {OWNER_INFO.studioName}
+            </strong>
+            , I ship open-source and commercial React UI kits while partnering
+            with clients to build custom web platforms that stand apart from
+            generic templates.
+          </p>
+          <div className="pt-2 flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="px-3 py-1 border border-hairline text-[10px] tracking-[0.16em] uppercase hover:border-ink transition">
+                {skill}
               </span>
-
-              <p className="mt-4 text-sm text-paper/90 leading-tight font-primary">
-                Open to remote frontend roles, freelance projects and
-                collaborations worldwide.
-              </p>
-            </div>
-
-            <a
-              href="#contact"
-              className="group mt-8 inline-flex items-center justify-between rounded-full bg-violet-brand px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-violet-soft">
-              Let’s build something
-              <FiArrowUpRight className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </a>
-          </motion.div>
-        </motion.div>
+            ))}
+          </div>
+        </EditorialReveal>
       </div>
     </section>
   );
