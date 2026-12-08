@@ -483,6 +483,256 @@
 //   );
 // }
 
+// import { useState, useMemo } from "react";
+// import { motion, AnimatePresence } from "framer-motion";
+// import {
+//   FiArrowLeft,
+//   FiArrowRight,
+//   FiArrowUpRight,
+//   FiLayers,
+// } from "react-icons/fi";
+// import { PROJECTS } from "../data/portfolioData";
+// import { EditorialReveal, EDITORIAL_EASE } from "./MotionPrimitives";
+
+// export default function Projects({ onSelectCaseStudy, onCursorChange }) {
+//   const [activeGroup, setActiveGroup] = useState("ALL");
+//   const [currentIndex, setCurrentIndex] = useState(0);
+
+//   const filteredProjects = useMemo(() => {
+//     if (activeGroup === "ALL") return PROJECTS;
+//     return PROJECTS.filter((p) => p.group === activeGroup);
+//   }, [activeGroup]);
+
+//   const total = filteredProjects.length;
+//   const active = filteredProjects[currentIndex % total];
+//   const prev = filteredProjects[(currentIndex - 1 + total) % total];
+//   const next = filteredProjects[(currentIndex + 1) % total];
+
+//   const handleGroupChange = (group) => {
+//     setActiveGroup(group);
+//     setCurrentIndex(0);
+//   };
+
+//   const handleNext = () => setCurrentIndex((prevIdx) => (prevIdx + 1) % total);
+//   const handlePrev = () =>
+//     setCurrentIndex((prevIdx) => (prevIdx - 1 + total) % total);
+
+//   const categories = [
+//     { key: "ALL", label: `ALL (${String(PROJECTS.length).padStart(2, "0")})` },
+//     { key: "SYNCXEL", label: "SYNCXEL STUDIO" },
+//     { key: "CLIENT", label: "CLIENT WORK" },
+//     { key: "PLATFORM", label: "PLATFORM & LABS" },
+//   ];
+
+//   const renderPlate = (project, isCenter = false) => (
+//     <div className="border border-ink bg-mist p-5 sm:p-7 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
+//       <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-neutral-500 z-10">
+//         <span>{project.codeTag}</span>
+//         <span className="font-semibold text-ink">{project.id}</span>
+//       </div>
+
+//       {/* Real B&W Screenshot or Editorial Typographic Plate */}
+//       {project.image ? (
+//         <div className="my-3 relative flex-1 overflow-hidden border border-hairline bg-paper">
+//           <img
+//             src={project.image}
+//             alt={project.title}
+//             className="w-full h-full object-cover object-top grayscale contrast-125 group-hover:scale-[1.03] transition-transform duration-500"
+//           />
+//         </div>
+//       ) : (
+//         <div className="my-3 flex-1 border border-ink bg-charcoal text-paper p-5 flex flex-col justify-between">
+//           <span className="text-[8px] tracking-[0.24em] uppercase text-white/45">
+//             ARCHITECTURAL BUILD // {project.year}
+//           </span>
+//           <div>
+//             <div className="font-display font-bold text-lg sm:text-2xl uppercase tracking-tight leading-tight">
+//               {project.plateHeadline}
+//             </div>
+//             <div className="text-[11px] text-white/65 mt-1">
+//               {project.plateSub}
+//             </div>
+//           </div>
+//           <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-white/70 pt-2 border-t border-white/15">
+//             <span>{project.group}</span>
+//             <span>LIGHTHOUSE 99+</span>
+//           </div>
+//         </div>
+//       )}
+
+//       <div className="flex items-center justify-between text-[9px] tracking-[0.18em] uppercase font-semibold z-10">
+//         <span>{project.title}</span>
+//         {isCenter && (
+//           <span className="inline-flex items-center gap-1 underline underline-offset-4">
+//             INSPECT CASE STUDY <FiArrowUpRight />
+//           </span>
+//         )}
+//       </div>
+//     </div>
+//   );
+
+//   return (
+//     <section
+//       id="work"
+//       className="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24 border-b border-hairline">
+//       <EditorialReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+//         <div>
+//           <p className="text-[10px] tracking-[0.24em] uppercase text-neutral-400 mb-2">
+//             SELECTED ARCHIVE · 2025–2026
+//           </p>
+//           <h2 className="font-display font-bold text-3xl md:text-5xl tracking-[-0.03em] uppercase">
+//             OUR COLLECTIONS
+//           </h2>
+//         </div>
+
+//         {/* Category Filter Tabs */}
+//         <div className="flex flex-wrap gap-2">
+//           {categories.map((cat) => (
+//             <button
+//               key={cat.key}
+//               onClick={() => handleGroupChange(cat.key)}
+//               className={`px-3.5 py-1.5 text-[10px] tracking-[0.18em] uppercase border transition ${
+//                 activeGroup === cat.key
+//                   ? "border-ink bg-ink text-paper font-semibold"
+//                   : "border-hairline text-neutral-600 hover:border-ink"
+//               }`}>
+//               {cat.label}
+//             </button>
+//           ))}
+//         </div>
+//       </EditorialReveal>
+
+//       {/* 3-Stage Editorial Showcase (Prev Faded / Active Center / Next Faded) */}
+//       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-8">
+//         {/* Left Ghost Preview */}
+//         <div
+//           onClick={handlePrev}
+//           onMouseEnter={() => onCursorChange("PREV ←")}
+//           onMouseLeave={() => onCursorChange("")}
+//           className="hidden md:block md:col-span-3 cursor-pointer opacity-30 hover:opacity-65 transition duration-300 scale-95">
+//           {renderPlate(prev, false)}
+//           <p className="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mt-2 text-center truncate">
+//             ← {prev.title}
+//           </p>
+//         </div>
+
+//         {/* Center Active Showcase */}
+//         <div
+//           onClick={() => onSelectCaseStudy(active)}
+//           onMouseEnter={() => onCursorChange("VIEW CASE ↗")}
+//           onMouseLeave={() => onCursorChange("")}
+//           className="md:col-span-6 cursor-pointer">
+//           <AnimatePresence mode="wait">
+//             <motion.div
+//               key={active.id}
+//               initial={{ opacity: 0, y: 12 }}
+//               animate={{ opacity: 1, y: 0 }}
+//               exit={{ opacity: 0, y: -12 }}
+//               transition={{ duration: 0.32, ease: EDITORIAL_EASE }}>
+//               {renderPlate(active, true)}
+//             </motion.div>
+//           </AnimatePresence>
+//         </div>
+
+//         {/* Right Ghost Preview */}
+//         <div
+//           onClick={handleNext}
+//           onMouseEnter={() => onCursorChange("NEXT →")}
+//           onMouseLeave={() => onCursorChange("")}
+//           className="hidden md:block md:col-span-3 cursor-pointer opacity-30 hover:opacity-65 transition duration-300 scale-95">
+//           {renderPlate(next, false)}
+//           <p className="text-[10px] tracking-[0.18em] uppercase text-neutral-500 mt-2 text-center truncate">
+//             {next.title} →
+//           </p>
+//         </div>
+//       </div>
+
+//       {/* JUUN.J 2x2 Editorial Metadata Spec Grid */}
+//       <div className="max-w-2xl mx-auto mt-8 border-t border-b border-hairline py-6">
+//         <div className="grid grid-cols-2 gap-y-5 gap-x-8 text-left">
+//           <div>
+//             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+//               PROJECT
+//             </p>
+//             <p className="font-display font-bold text-lg sm:text-xl uppercase tracking-tight text-ink">
+//               {active.title}
+//             </p>
+//           </div>
+//           <div>
+//             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+//               CATEGORY
+//             </p>
+//             <p className="text-xs sm:text-sm font-medium text-ink">
+//               {active.category}
+//             </p>
+//           </div>
+//           <div>
+//             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+//               EDITION / STACK
+//             </p>
+//             <p className="text-xs sm:text-sm text-neutral-700">
+//               {active.stack}
+//             </p>
+//           </div>
+//           <div>
+//             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
+//               ACCESS
+//             </p>
+//             <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] font-semibold tracking-[0.14em] uppercase">
+//               <button
+//                 onClick={() => onSelectCaseStudy(active)}
+//                 className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-60 transition">
+//                 <FiLayers /> CASE STUDY
+//               </button>
+//               <a
+//                 href={active.demoUrl}
+//                 target="_blank"
+//                 rel="noreferrer"
+//                 className="inline-flex items-center gap-1 text-neutral-600 hover:text-ink transition">
+//                 LIVE <FiArrowUpRight />
+//               </a>
+//               <a
+//                 href={active.repoUrl}
+//                 target="_blank"
+//                 rel="noreferrer"
+//                 className="inline-flex items-center gap-1 text-neutral-500 hover:text-ink transition">
+//                 CODE <FiArrowUpRight />
+//               </a>
+//             </div>
+//           </div>
+//         </div>
+
+//         <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-5 pt-4 border-t border-hairline">
+//           {active.summary}
+//         </p>
+//       </div>
+
+//       {/* JUUN.J Pagination Bar (← 01 / 08 →) */}
+//       <div className="flex items-center justify-center gap-8 mt-8">
+//         <button
+//           onClick={handlePrev}
+//           aria-label="Previous Project"
+//           className="w-10 h-10 border border-hairline hover:border-ink flex items-center justify-center text-sm transition">
+//           <FiArrowLeft />
+//         </button>
+//         <div className="font-display text-sm tracking-[0.25em] font-semibold">
+//           <span>{String((currentIndex % total) + 1).padStart(2, "0")}</span>{" "}
+//           <span className="text-neutral-300">/</span>{" "}
+//           <span className="text-neutral-400">
+//             {String(total).padStart(2, "0")}
+//           </span>
+//         </div>
+//         <button
+//           onClick={handleNext}
+//           aria-label="Next Project"
+//           className="w-10 h-10 border border-hairline hover:border-ink flex items-center justify-center text-sm transition">
+//           <FiArrowRight />
+//         </button>
+//       </div>
+//     </section>
+//   );
+// }
+
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -490,26 +740,27 @@ import {
   FiArrowRight,
   FiArrowUpRight,
   FiLayers,
+  FiCheckCircle,
 } from "react-icons/fi";
-import { PROJECTS } from "../data/portfolioData";
+import { PROJECTS_DATA } from "../data/portfolioData";
 import { EditorialReveal, EDITORIAL_EASE } from "./MotionPrimitives";
 
 export default function Projects({ onSelectCaseStudy, onCursorChange }) {
-  const [activeGroup, setActiveGroup] = useState("ALL");
+  const [activeCategory, setActiveCategory] = useState("ALL");
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const filteredProjects = useMemo(() => {
-    if (activeGroup === "ALL") return PROJECTS;
-    return PROJECTS.filter((p) => p.group === activeGroup);
-  }, [activeGroup]);
+    if (activeCategory === "ALL") return PROJECTS_DATA;
+    return PROJECTS_DATA.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
 
   const total = filteredProjects.length;
   const active = filteredProjects[currentIndex % total];
   const prev = filteredProjects[(currentIndex - 1 + total) % total];
   const next = filteredProjects[(currentIndex + 1) % total];
 
-  const handleGroupChange = (group) => {
-    setActiveGroup(group);
+  const handleCategoryChange = (cat) => {
+    setActiveCategory(cat);
     setCurrentIndex(0);
   };
 
@@ -518,17 +769,20 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
     setCurrentIndex((prevIdx) => (prevIdx - 1 + total) % total);
 
   const categories = [
-    { key: "ALL", label: `ALL (${String(PROJECTS.length).padStart(2, "0")})` },
-    { key: "SYNCXEL", label: "SYNCXEL STUDIO" },
-    { key: "CLIENT", label: "CLIENT WORK" },
-    { key: "PLATFORM", label: "PLATFORM & LABS" },
+    {
+      key: "ALL",
+      label: `ALL (${String(PROJECTS_DATA.length).padStart(2, "0")})`,
+    },
+    { key: "Live Demos", label: "LIVE DEMOS" },
+    { key: "Client Builds", label: "CLIENT BUILDS" },
+    { key: "Personal Platforms", label: "PERSONAL PLATFORMS" },
   ];
 
   const renderPlate = (project, isCenter = false) => (
     <div className="border border-ink bg-mist p-5 sm:p-7 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
       <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-neutral-500 z-10">
         <span>{project.codeTag}</span>
-        <span className="font-semibold text-ink">{project.id}</span>
+        <span className="font-semibold text-ink">{project.index}</span>
       </div>
 
       {/* Real B&W Screenshot or Editorial Typographic Plate */}
@@ -542,9 +796,20 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
         </div>
       ) : (
         <div className="my-3 flex-1 border border-ink bg-charcoal text-paper p-5 flex flex-col justify-between">
-          <span className="text-[8px] tracking-[0.24em] uppercase text-white/45">
-            ARCHITECTURAL BUILD // {project.year}
-          </span>
+          <div className="flex items-center justify-between text-[8px] tracking-[0.22em] uppercase text-white/50">
+            <span>{project.category}</span>
+            {project.isDemo && project.deliveryEstimate && (
+              <span className="border border-white/25 px-2 py-0.5 text-white">
+                {project.deliveryEstimate}
+              </span>
+            )}
+            {project.clientApproved && (
+              <span className="border border-white/25 px-2 py-0.5 text-white">
+                CLIENT APPROVED
+              </span>
+            )}
+          </div>
+
           <div>
             <div className="font-display font-bold text-lg sm:text-2xl uppercase tracking-tight leading-tight">
               {project.plateHeadline}
@@ -553,18 +818,24 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
               {project.plateSub}
             </div>
           </div>
-          <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-white/70 pt-2 border-t border-white/15">
-            <span>{project.group}</span>
-            <span>LIGHTHOUSE 99+</span>
+
+          <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/15">
+            {project.businessHighlights.map((hl) => (
+              <span
+                key={hl}
+                className="text-[8px] tracking-[0.16em] uppercase text-white/80 bg-white/10 px-2 py-0.5">
+                {hl}
+              </span>
+            ))}
           </div>
         </div>
       )}
 
       <div className="flex items-center justify-between text-[9px] tracking-[0.18em] uppercase font-semibold z-10">
-        <span>{project.title}</span>
+        <span className="truncate pr-2">{project.title}</span>
         {isCenter && (
-          <span className="inline-flex items-center gap-1 underline underline-offset-4">
-            INSPECT CASE STUDY <FiArrowUpRight />
+          <span className="inline-flex items-center gap-1 underline underline-offset-4 shrink-0">
+            CASE STUDY <FiArrowUpRight />
           </span>
         )}
       </div>
@@ -578,7 +849,7 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
       <EditorialReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <p className="text-[10px] tracking-[0.24em] uppercase text-neutral-400 mb-2">
-            SELECTED ARCHIVE · 2025–2026
+            SELECTED ARCHIVE · DEMOS, CLIENT BUILDS & PLATFORMS
           </p>
           <h2 className="font-display font-bold text-3xl md:text-5xl tracking-[-0.03em] uppercase">
             OUR COLLECTIONS
@@ -590,9 +861,9 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
           {categories.map((cat) => (
             <button
               key={cat.key}
-              onClick={() => handleGroupChange(cat.key)}
+              onClick={() => handleCategoryChange(cat.key)}
               className={`px-3.5 py-1.5 text-[10px] tracking-[0.18em] uppercase border transition ${
-                activeGroup === cat.key
+                activeCategory === cat.key
                   ? "border-ink bg-ink text-paper font-semibold"
                   : "border-hairline text-neutral-600 hover:border-ink"
               }`}>
@@ -657,23 +928,41 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
             <p className="font-display font-bold text-lg sm:text-xl uppercase tracking-tight text-ink">
               {active.title}
             </p>
+            <p className="text-[11px] text-neutral-500 mt-0.5">
+              {active.subtitle}
+            </p>
           </div>
+
           <div>
             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
-              CATEGORY
+              CATEGORY & STATUS
             </p>
             <p className="text-xs sm:text-sm font-medium text-ink">
               {active.category}
             </p>
+            {active.isDemo && active.deliveryEstimate && (
+              <span className="inline-block mt-1 text-[9px] tracking-[0.18em] uppercase border border-ink px-2 py-0.5 font-semibold">
+                READY IN {active.deliveryEstimate}
+              </span>
+            )}
+            {active.clientApproved && (
+              <span className="inline-flex items-center gap-1 mt-1 text-[9px] tracking-[0.18em] uppercase border border-ink px-2 py-0.5 font-semibold">
+                <FiCheckCircle /> CLIENT APPROVED
+              </span>
+            )}
           </div>
+
           <div>
             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
               EDITION / STACK
             </p>
             <p className="text-xs sm:text-sm text-neutral-700">
-              {active.stack}
+              {Array.isArray(active.stack)
+                ? active.stack.join(" · ")
+                : active.stack}
             </p>
           </div>
+
           <div>
             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">
               ACCESS
@@ -684,30 +973,40 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
                 className="inline-flex items-center gap-1 underline underline-offset-4 hover:opacity-60 transition">
                 <FiLayers /> CASE STUDY
               </button>
-              <a
-                href={active.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-neutral-600 hover:text-ink transition">
-                LIVE <FiArrowUpRight />
-              </a>
-              <a
-                href={active.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-neutral-500 hover:text-ink transition">
-                CODE <FiArrowUpRight />
-              </a>
+              {active.liveUrl ? (
+                <a
+                  href={active.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-neutral-700 hover:text-ink transition">
+                  LIVE DEMO <FiArrowUpRight />
+                </a>
+              ) : (
+                <span className="text-[10px] tracking-[0.16em] text-neutral-400">
+                  PRIVATE CLIENT URL
+                </span>
+              )}
             </div>
           </div>
         </div>
 
         <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-5 pt-4 border-t border-hairline">
-          {active.summary}
+          {active.description}
         </p>
+
+        {/* Business Highlights Strip */}
+        <div className="flex flex-wrap gap-2 mt-4">
+          {active.businessHighlights.map((item) => (
+            <span
+              key={item}
+              className="px-2.5 py-1 bg-mist border border-hairline text-[10px] tracking-[0.16em] uppercase font-medium text-ink">
+              {item}
+            </span>
+          ))}
+        </div>
       </div>
 
-      {/* JUUN.J Pagination Bar (← 01 / 08 →) */}
+      {/* JUUN.J Pagination Bar (← 01 / 09 →) */}
       <div className="flex items-center justify-center gap-8 mt-8">
         <button
           onClick={handlePrev}
