@@ -916,7 +916,7 @@ export default function About() {
         {/* Asymmetric Editorial Stats & Studio Collage */}
         <EditorialReveal className="md:col-span-6">
           <div className="grid grid-cols-12 gap-3 items-end">
-            <div className="col-span-7 border border-ink bg-mist p-5 sm:p-6 aspect-[4/5] flex flex-col justify-between">
+            <div className="col-span-7 border border-ink bg-mist p-6 sm:p-8 aspect-[4/5] flex flex-col justify-between">
               <span className="text-[9px] tracking-[0.22em] uppercase text-neutral-400">
                 01 // ENGINEERING DISCIPLINE
               </span>
@@ -934,7 +934,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="col-span-5 space-y-3">
+            <div className="col-span-5 space-y-1.5">
               <div className="border border-ink bg-charcoal text-paper p-4 sm:p-5 aspect-square flex flex-col justify-between">
                 <span className="text-[9px] tracking-[0.2em] text-white/50 uppercase">
                   FOUNDER

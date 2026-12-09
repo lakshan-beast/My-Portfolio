@@ -291,17 +291,17 @@ export default function Hero({ onOpenHire, onCopyEmail }) {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-        className="flex flex-wrap items-center justify-between gap-3 text-[10px] tracking-[0.22em] uppercase text-neutral-500 mb-6">
+        className="flex flex-wrap items-center justify-between gap-4 text-[10px] tracking-[0.22em] uppercase text-neutral-500 mb-6">
         <span>
           {OWNER_INFO.role} · {OWNER_INFO.location}
         </span>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-8 justify-between">
           <button
             onClick={onCopyEmail}
-            className="hidden sm:inline-flex items-center gap-1.5 text-neutral-500 hover:text-ink transition uppercase">
+            className="hidden sm:inline-flex items-center gap-3 text-neutral-500 hover:text-ink transition uppercase">
             <FiCopy className="text-xs" /> {OWNER_INFO.email}
           </button>
-          <span className="inline-flex items-center gap-2 text-ink font-semibold">
+          <span className="inline-flex items-center gap-4 text-ink font-semibold ">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ink opacity-60" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-ink" />
@@ -312,7 +312,7 @@ export default function Hero({ onOpenHire, onCopyEmail }) {
       </motion.div>
 
       {/* Giant Overlapping Editorial Headline (JUUN.J "FUSION STYLE" layout) */}
-      <div className="relative z-20 text-center">
+      <div className="relative z-0 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
@@ -327,7 +327,7 @@ export default function Hero({ onOpenHire, onCopyEmail }) {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.85, delay: 0.12, ease: EDITORIAL_EASE }}
-        className="relative z-10 -mt-3 sm:-mt-7 md:-mt-10 max-w-[430px] mx-auto">
+        className="relative z-10 -mt-3 sm:-mt-7 md:-mt-8 max-w-[430px] mx-auto">
         <div className="hero-fade-mask relative aspect-[4/4.2] bg-paper overflow-hidden flex items-end justify-center">
           {!imgError ? (
             <img

@@ -44,7 +44,7 @@ export default function SyncxelStudio({ onOpenHire, onCursorChange }) {
       {/* 2-Column Split: Digital Assets vs. Hire Services */}
       <div className="grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-hairline border-b border-hairline">
         {/* Column 1: Digital Products & Component Store */}
-        <div className="py-10 lg:pr-10 space-y-6">
+        <div className="py-10 lg:pr-10 space-y-10">
           <div className="flex items-center justify-between">
             <span className="text-[10px] tracking-[0.24em] uppercase font-bold text-ink">
               01 // DIGITAL ASSETS & UI STORE
@@ -60,8 +60,8 @@ export default function SyncxelStudio({ onOpenHire, onCursorChange }) {
                 key={item.code}
                 onMouseEnter={() => onCursorChange("OPEN STORE ↗")}
                 onMouseLeave={() => onCursorChange("")}
-                className="py-6 group flex flex-col justify-between gap-3">
-                <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-neutral-400">
+                className="py-6 group flex flex-col justify-between gap-5 bg-neutral-400/5">
+                <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-neutral-400 ">
                   <span>{item.code}</span>
                   <span className="border border-hairline px-2 py-0.5 text-ink font-medium">
                     {item.tag}
@@ -88,7 +88,7 @@ export default function SyncxelStudio({ onOpenHire, onCursorChange }) {
         </div>
 
         {/* Column 2: Hire Me / Custom Studio Engineering */}
-        <div className="py-10 lg:pl-10 space-y-6">
+        <div className="py-10 lg:pl-10 space-y-10">
           <div className="flex items-center justify-between">
             <span className="text-[10px] tracking-[0.24em] uppercase font-bold text-ink">
               02 // CLIENT COMMISSIONS & HIRE ME
@@ -104,7 +104,7 @@ export default function SyncxelStudio({ onOpenHire, onCursorChange }) {
                 key={srv.code}
                 onMouseEnter={() => onCursorChange("BOOK BUILD →")}
                 onMouseLeave={() => onCursorChange("")}
-                className="py-6 group flex flex-col justify-between gap-3">
+                className="py-6 group flex flex-col justify-between gap-5 bg-neutral-400/5">
                 <div className="flex items-center justify-between text-[9px] tracking-[0.2em] uppercase text-neutral-400">
                   <span>{srv.code}</span>
                   <span className="text-neutral-500">{srv.tag}</span>

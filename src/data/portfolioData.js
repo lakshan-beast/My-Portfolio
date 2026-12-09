@@ -898,13 +898,13 @@ export const FLAGSHIP_ACCORDION = [
 
 export const JOURNEY_TIMELINE = [
   {
-    year: "2024",
+    year: "2026 Jan",
     title: "Foundation & Web Craft",
     desc: "Mastered semantic HTML5, modern CSS architecture, JavaScript ES6+, and responsive interface engineering.",
     highlight: false,
   },
   {
-    year: "2025",
+    year: "2026 Apr",
     title: "Personal Platforms & Cloud Backends",
     desc: "Shipped full-featured educational and public utility platforms including Dream Track, Educa LMS, Unseen Tapro, and Info.Lanka.",
     highlight: false,

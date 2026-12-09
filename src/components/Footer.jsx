@@ -402,7 +402,7 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
                 strokeWidth="1"
               />
             </svg>
-            <div className="text-[9px] tracking-[0.22em] uppercase text-white/80">
+            <div className="text-[9px] tracking-[0.22em] uppercase text-white/80 text-center">
               SYNCXEL STUDIO SYSTEM
             </div>
           </div>

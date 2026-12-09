@@ -919,7 +919,7 @@ export default function Projects({ onSelectCaseStudy, onCursorChange }) {
       </div>
 
       {/* JUUN.J 2x2 Editorial Metadata Spec Grid */}
-      <div className="max-w-2xl mx-auto mt-8 border-t border-b border-hairline py-6">
+      <div className="max-w-4xl mx-auto mt-8 border-t border-b border-hairline py-6">
         <div className="grid grid-cols-2 gap-y-5 gap-x-8 text-left">
           <div>
             <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-400 mb-1">

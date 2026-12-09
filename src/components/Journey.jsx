@@ -26,7 +26,7 @@ export default function Journey() {
                   {row.year}
                 </div>
                 <div className="col-span-8 sm:col-span-9 flex flex-col sm:flex-row sm:items-center gap-4">
-                  <div className="w-14 h-14 shrink-0 bg-charcoal text-paper flex items-center justify-center font-display font-bold text-xs tracking-widest">
+                  <div className="w-14 h-8 shrink-0 bg-charcoal text-paper flex items-center justify-center font-display font-bold text-xs tracking-widest">
                     {row.code}
                   </div>
                   <div className="text-xs sm:text-sm text-neutral-700 leading-relaxed">

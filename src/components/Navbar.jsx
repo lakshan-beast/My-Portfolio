@@ -312,7 +312,7 @@ export default function Navbar({ onOpenCommand, onOpenHire, onCopyEmail }) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7 text-[11px] tracking-[0.18em] uppercase font-medium text-neutral-500">
+          {/* <nav className="hidden lg:flex items-center gap-7 text-[11px] tracking-[0.18em] uppercase font-medium text-neutral-500">
             {navLinks.slice(0, 5).map((link) => (
               <a
                 key={link.href}
@@ -321,7 +321,7 @@ export default function Navbar({ onOpenCommand, onOpenHire, onCopyEmail }) {
                 {link.label}
               </a>
             ))}
-          </nav>
+          </nav> */}
 
           {/* Right Utility Actions */}
           <div className="flex items-center gap-3">
@@ -430,7 +430,7 @@ export default function Navbar({ onOpenCommand, onOpenHire, onCopyEmail }) {
               </div>
             </div>
 
-            <div className="text-[10px] tracking-[0.2em] uppercase text-white/40 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-5">
+            <div className="text-[10px] tracking-[0.2em] uppercase text-white/40 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-5 text-center">
               <span>{OWNER_INFO.role}</span>
               <span>EDITION 2026</span>
             </div>
