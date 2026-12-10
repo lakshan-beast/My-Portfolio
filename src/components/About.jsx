@@ -889,8 +889,135 @@
 //   );
 // }
 
-import { OWNER_INFO } from "../data/portfolioData";
+// import { OWNER_INFO } from "../data/portfolioData";
+// import { EditorialReveal } from "./MotionPrimitives";
+
+// export default function About() {
+//   const skills = [
+//     "React.js",
+//     "Next.js",
+//     "TypeScript",
+//     "JavaScript ES6+",
+//     "Tailwind CSS v4",
+//     "Framer Motion",
+//     "Supabase",
+//     "Firebase",
+//     "REST APIs",
+//     "Figma",
+//     "Git & GitHub",
+//     "Vercel",
+//   ];
+
+//   return (
+//     <section
+//       id="about"
+//       className="max-w-[1360px] mx-auto px-6 md:px-12 py-16 md:py-24 border-b border-hairline">
+//       <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+//         {/* Asymmetric Editorial Stats & Studio Collage */}
+//         <EditorialReveal className="md:col-span-6">
+//           <div className="grid grid-cols-12 gap-3 items-end">
+//             <div className="col-span-7 border border-ink bg-mist p-6 sm:p-8 aspect-[4/5] flex flex-col justify-between">
+//               <span className="text-[9px] tracking-[0.22em] uppercase text-neutral-400">
+//                 01 // ENGINEERING DISCIPLINE
+//               </span>
+//               <div>
+//                 <div className="font-display text-4xl sm:text-5xl font-bold leading-none mb-2">
+//                   99+
+//                 </div>
+//                 <p className="text-[11px] sm:text-xs text-neutral-600 leading-relaxed">
+//                   Lighthouse performance standard across responsive viewports
+//                   with 60fps Framer Motion choreography.
+//                 </p>
+//               </div>
+//               <div className="border-t border-hairline pt-3 text-[9px] tracking-[0.18em] uppercase font-semibold">
+//                 {OWNER_INFO.location}
+//               </div>
+//             </div>
+
+//             <div className="col-span-5 space-y-1.5">
+//               <div className="border border-ink bg-charcoal text-paper p-4 sm:p-5 aspect-square flex flex-col justify-between">
+//                 <span className="text-[9px] tracking-[0.2em] text-white/50 uppercase">
+//                   FOUNDER
+//                 </span>
+//                 <div className="font-display text-lg sm:text-xl font-bold leading-tight uppercase">
+//                   SYNCXEL STUDIO
+//                 </div>
+//               </div>
+//               <div className="border border-hairline bg-mist p-4 sm:p-5 aspect-[4/3] flex flex-col justify-between">
+//                 <span className="text-[9px] tracking-[0.2em] text-neutral-400 uppercase">
+//                   FOCUS
+//                 </span>
+//                 <p className="text-[11px] font-medium leading-snug">
+//                   UI Systems · Web Apps · Interactive Motion
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         </EditorialReveal>
+
+//         {/* Narrative */}
+//         <EditorialReveal delay={0.12} className="md:col-span-6 space-y-5">
+//           <p className="text-[10px] tracking-[0.24em] uppercase text-neutral-400">
+//             KNOW LAKSHAN
+//           </p>
+//           <h2 className="font-display font-bold text-3xl md:text-5xl tracking-[-0.03em] uppercase leading-[0.98]">
+//             ENGINEER BY CRAFT.
+//             <br />
+//             CREATOR BY HABIT.
+//           </h2>
+//           <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+//             Self-taught frontend developer and UI architect focused on stripping
+//             away visual noise until only deliberate structure, crisp typography,
+//             and tactile motion remain.
+//           </p>
+//           <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+//             Through{" "}
+//             <strong className="text-ink font-semibold">
+//               {OWNER_INFO.studioName}
+//             </strong>
+//             , I ship open-source and commercial React UI kits while partnering
+//             with clients to build custom web platforms that stand apart from
+//             generic templates.
+//           </p>
+//           <div className="pt-2 flex flex-wrap gap-2">
+//             {skills.map((skill) => (
+//               <span
+//                 key={skill}
+//                 className="px-3 py-1 border border-hairline text-[10px] tracking-[0.16em] uppercase hover:border-ink transition">
+//                 {skill}
+//               </span>
+//             ))}
+//           </div>
+//         </EditorialReveal>
+//       </div>
+//     </section>
+//   );
+// }
+
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaRedditAlien,
+  FaFacebookF,
+  FaWhatsapp,
+} from "react-icons/fa6";
+import { FiLayers, FiArrowUpRight } from "react-icons/fi";
+import { BiSupport } from "react-icons/bi";
+import { OWNER_INFO, SOCIAL_LINKS } from "../data/portfolioData";
 import { EditorialReveal } from "./MotionPrimitives";
+
+const ICON_MAP = {
+  github: FaGithub,
+  linkedin: FaLinkedinIn,
+  x: FaXTwitter,
+  reddit: FaRedditAlien,
+  facebook: FaFacebookF,
+  whatsapp: FaWhatsapp,
+  whatsapp_business: BiSupport,
+  syncxel: FiLayers,
+  fiverr: FiArrowUpRight,
+};
 
 export default function About() {
   const skills = [
@@ -916,7 +1043,7 @@ export default function About() {
         {/* Asymmetric Editorial Stats & Studio Collage */}
         <EditorialReveal className="md:col-span-6">
           <div className="grid grid-cols-12 gap-3 items-end">
-            <div className="col-span-7 border border-ink bg-mist p-6 sm:p-8 aspect-[4/5] flex flex-col justify-between">
+            <div className="col-span-7 border border-ink bg-mist p-5 sm:p-6 aspect-[4/5] flex flex-col justify-between">
               <span className="text-[9px] tracking-[0.22em] uppercase text-neutral-400">
                 01 // ENGINEERING DISCIPLINE
               </span>
@@ -934,7 +1061,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="col-span-5 space-y-1.5">
+            <div className="col-span-5 space-y-3">
               <div className="border border-ink bg-charcoal text-paper p-4 sm:p-5 aspect-square flex flex-col justify-between">
                 <span className="text-[9px] tracking-[0.2em] text-white/50 uppercase">
                   FOUNDER
@@ -955,7 +1082,7 @@ export default function About() {
           </div>
         </EditorialReveal>
 
-        {/* Narrative */}
+        {/* Narrative + Tech Stack + Social Media Links */}
         <EditorialReveal delay={0.12} className="md:col-span-6 space-y-5">
           <p className="text-[10px] tracking-[0.24em] uppercase text-neutral-400">
             KNOW LAKSHAN
@@ -979,7 +1106,9 @@ export default function About() {
             with clients to build custom web platforms that stand apart from
             generic templates.
           </p>
-          <div className="pt-2 flex flex-wrap gap-2">
+
+          {/* Tech Stack Pills */}
+          <div className="pt-1 flex flex-wrap gap-2">
             {skills.map((skill) => (
               <span
                 key={skill}
@@ -987,6 +1116,30 @@ export default function About() {
                 {skill}
               </span>
             ))}
+          </div>
+
+          {/* Connect & Social Channels */}
+          <div className="pt-4 border-t border-hairline">
+            <span className="text-[9px] tracking-[0.22em] uppercase text-neutral-400 block mb-3">
+              CONNECT & CHANNELS
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {SOCIAL_LINKS.map((item) => {
+                const Icon = ICON_MAP[item.id] || FiArrowUpRight;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={item.label}
+                    className="inline-flex items-center gap-2 border border-hairline hover:border-ink hover:bg-ink hover:text-paper px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase transition">
+                    <Icon className="text-xs" />
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </EditorialReveal>
       </div>
