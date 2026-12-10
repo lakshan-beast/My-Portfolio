@@ -353,15 +353,184 @@
 //   );
 // }
 
-import { FiArrowRight, FiArrowUp } from "react-icons/fi";
-import { OWNER_INFO } from "../data/portfolioData";
+// import { FiArrowRight, FiArrowUp } from "react-icons/fi";
+// import { OWNER_INFO } from "../data/portfolioData";
+
+// export default function Footer({ onOpenHire, onCopyEmail }) {
+//   return (
+//     <footer id="contact" className="relative mt-10">
+//       {/* Overlapping Architectural Cutout Straddling White Canvas & Dark Charcoal */}
+//       <div className="max-w-full mx-auto px-6 md:px-12 relative z-20 -mb-16 md:-mb-20">
+//         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+//           <div className="pb-4 md:pb-24">
+//             <p className="text-[10px] tracking-[0.22em] uppercase text-neutral-400 mb-2">
+//               START A CONVERSATION
+//             </p>
+//             <button
+//               onClick={onOpenHire}
+//               className="group text-left font-display font-bold text-2xl sm:text-4xl tracking-[-0.03em] uppercase text-ink hover:opacity-65 transition inline-flex items-center gap-3">
+//               LET’S BUILD SOMETHING
+//               <br />
+//               WORTH SHIPPING{" "}
+//               <FiArrowRight className="text-2xl group-hover:translate-x-1.5 transition-transform" />
+//             </button>
+//           </div>
+
+//           {/* High-Contrast Monochrome Sculpture Card Overlapping the Seam */}
+//           <div className="w-56 sm:w-64 h-48 sm:h-56 bg-ink border border-white/20 shadow-2xl p-5 flex flex-col justify-between text-paper self-end">
+//             <div className="flex justify-between items-center text-[9px] tracking-[0.2em] text-white/50 uppercase">
+//               <span>EDITION // 2026</span>
+//               <span>LK-KDY</span>
+//             </div>
+//             <svg viewBox="0 0 180 90" className="w-full h-20 my-auto">
+//               <polygon
+//                 points="20,80 65,15 110,80"
+//                 fill="#FFFFFF"
+//                 fillOpacity="0.92"
+//               />
+//               <polygon
+//                 points="65,80 115,10 165,80"
+//                 fill="#737373"
+//                 fillOpacity="0.72"
+//               />
+//               <line
+//                 x1="10"
+//                 y1="80"
+//                 x2="170"
+//                 y2="80"
+//                 stroke="#FFFFFF"
+//                 strokeWidth="1"
+//               />
+//             </svg>
+//             <div className="text-[9px] tracking-[0.22em] uppercase text-white/80 text-center">
+//               SYNCXEL STUDIO SYSTEM
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+
+//       {/* Dark Charcoal Footer Block */}
+//       <div className="bg-charcoal text-paper pt-28 pb-12 px-6 md:px-12">
+//         <div className="max-w-7xl mx-auto">
+//           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-white/15 text-[10px] tracking-[0.18em] uppercase">
+//             <div>
+//               <p className="text-white/40 mb-3">STUDIO</p>
+//               <ul className="space-y-2 text-white/85">
+//                 <li>{OWNER_INFO.location}</li>
+//                 <li>{OWNER_INFO.studioName}</li>
+//                 <li>REMOTE WORLDWIDE</li>
+//               </ul>
+//             </div>
+//             <div>
+//               <p className="text-white/40 mb-3">CAPABILITIES</p>
+//               <ul className="space-y-2 text-white/85">
+//                 <li>WEB APPLICATIONS</li>
+//                 <li>SYNCXEL UI PACKS</li>
+//                 <li>MOTION INTERFACES</li>
+//               </ul>
+//             </div>
+//             <div>
+//               <p className="text-white/40 mb-3">CONTACT</p>
+//               <ul className="space-y-2 text-white/85">
+//                 <li>
+//                   <button
+//                     onClick={onOpenHire}
+//                     className="hover:underline uppercase">
+//                     BOOK A BUILD ↗
+//                   </button>
+//                 </li>
+//                 <li>
+//                   <button
+//                     onClick={onCopyEmail}
+//                     className="hover:underline uppercase">
+//                     COPY EMAIL ↗
+//                   </button>
+//                 </li>
+//               </ul>
+//             </div>
+//             <div>
+//               <p className="text-white/40 mb-3">INDEX</p>
+//               <ul className="space-y-2 text-white/85">
+//                 <li>
+//                   <a
+//                     href={OWNER_INFO.github}
+//                     target="_blank"
+//                     rel="noreferrer"
+//                     className="hover:underline">
+//                     GITHUB / LAKSHAN-BEAST
+//                   </a>
+//                 </li>
+//                 <li>
+//                   <a
+//                     href={OWNER_INFO.syncxelUrl}
+//                     target="_blank"
+//                     rel="noreferrer"
+//                     className="hover:underline">
+//                     SYNCXEL STUDIO
+//                   </a>
+//                 </li>
+//                 <li>
+//                   <a
+//                     href="#top"
+//                     className="hover:underline inline-flex items-center gap-1">
+//                     BACK TO TOP <FiArrowUp />
+//                   </a>
+//                 </li>
+//               </ul>
+//             </div>
+//           </div>
+
+//           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] tracking-[0.2em] uppercase text-white/40 text-center">
+//             <span className="font-display font-bold text-base text-paper tracking-[-0.04em]">
+//               {OWNER_INFO.brand}
+//             </span>
+//             <span>
+//               © 2026 {OWNER_INFO.fullName} · {OWNER_INFO.studioName}
+//             </span>
+//           </div>
+//         </div>
+//       </div>
+//     </footer>
+//   );
+// }
+
+import {
+  FiArrowRight,
+  FiArrowUp,
+  FiArrowUpRight,
+  FiLayers,
+} from "react-icons/fi";
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaRedditAlien,
+  FaFacebookF,
+  FaWhatsapp,
+} from "react-icons/fa6";
+import { BiSupport } from "react-icons/bi";
+import { TbBrandFiverr } from "react-icons/tb";
+
+import { OWNER_INFO, SOCIAL_LINKS } from "../data/portfolioData";
+
+const FOOTER_ICON_MAP = {
+  github: FaGithub,
+  linkedin: FaLinkedinIn,
+  x: FaXTwitter,
+  reddit: FaRedditAlien,
+  facebook: FaFacebookF,
+  whatsapp: FaWhatsapp,
+  whatsapp_business: BiSupport,
+  syncxel: FiLayers,
+  fiverr: TbBrandFiverr,
+};
 
 export default function Footer({ onOpenHire, onCopyEmail }) {
   return (
     <footer id="contact" className="relative mt-10">
       {/* Overlapping Architectural Cutout Straddling White Canvas & Dark Charcoal */}
-      <div className="max-w-full mx-auto px-6 md:px-12 relative z-20 -mb-16 md:-mb-20">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+      <div className="max-w-[1360px] mx-auto px-6 md:px-12 relative z-20 -mb-16 md:-mb-20">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <div className="pb-4 md:pb-24">
             <p className="text-[10px] tracking-[0.22em] uppercase text-neutral-400 mb-2">
               START A CONVERSATION
@@ -402,7 +571,7 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
                 strokeWidth="1"
               />
             </svg>
-            <div className="text-[9px] tracking-[0.22em] uppercase text-white/80 text-center">
+            <div className="text-[9px] tracking-[0.22em] uppercase text-white/80">
               SYNCXEL STUDIO SYSTEM
             </div>
           </div>
@@ -411,8 +580,8 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
 
       {/* Dark Charcoal Footer Block */}
       <div className="bg-charcoal text-paper pt-28 pb-12 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-white/15 text-[10px] tracking-[0.18em] uppercase">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-white/15 text-[10px] tracking-[0.18em] uppercase">
             <div>
               <p className="text-white/40 mb-3">STUDIO</p>
               <ul className="space-y-2 text-white/85">
@@ -426,17 +595,17 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
               <ul className="space-y-2 text-white/85">
                 <li>WEB APPLICATIONS</li>
                 <li>SYNCXEL UI PACKS</li>
-                <li>MOTION INTERFACES</li>
+                <li>LIVE STOREFRONT DEMOS</li>
               </ul>
             </div>
             <div>
-              <p className="text-white/40 mb-3">CONTACT</p>
+              <p className="text-white/40 mb-3">DIRECT CONTACT</p>
               <ul className="space-y-2 text-white/85">
                 <li>
                   <button
                     onClick={onOpenHire}
                     className="hover:underline uppercase">
-                    BOOK A BUILD ↗
+                    EMAILJS INQUIRY ↗
                   </button>
                 </li>
                 <li>
@@ -449,23 +618,15 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
               </ul>
             </div>
             <div>
-              <p className="text-white/40 mb-3">INDEX</p>
+              <p className="text-white/40 mb-3">NAVIGATION</p>
               <ul className="space-y-2 text-white/85">
                 <li>
-                  <a
-                    href={OWNER_INFO.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline">
-                    GITHUB / LAKSHAN-BEAST
+                  <a href="#work" className="hover:underline">
+                    SELECTED WORK
                   </a>
                 </li>
                 <li>
-                  <a
-                    href={OWNER_INFO.syncxelUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline">
+                  <a href="#studio" className="hover:underline">
                     SYNCXEL STUDIO
                   </a>
                 </li>
@@ -477,6 +638,29 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
                   </a>
                 </li>
               </ul>
+            </div>
+          </div>
+
+          {/* Social Links Row */}
+          <div className="py-6 border-b border-white/15 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[9px] tracking-[0.22em] uppercase text-white/40">
+              SOCIAL & DEVELOPER PROFILES
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {SOCIAL_LINKS.map((item) => {
+                const Icon = FOOTER_ICON_MAP[item.id] || FiArrowUpRight;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2.5 border border-white/20 hover:border-white hover:bg-white hover:text-ink px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase transition">
+                    <Icon className="text-xs" />
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
 
