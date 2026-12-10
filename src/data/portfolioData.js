@@ -943,9 +943,9 @@
 //   },
 // ];
 
-import dreamTrackerImg from "../assets/Dream-Tracker.webp";
-import educaImg from "../assets/educa.webp";
-import infoLankaImg from "../assets/Info.Lanka.webp";
+import dreamTrackerImg from "../assets/dream-tracker.png";
+import educaImg from "../assets/educa.png";
+import infoLankaImg from "../assets/info.lanka.png";
 import unseenTaproImg from "../assets/Unseen-Tapro.webp";
 // LS Fashion & Vesper screenshots src/assets/ වලට දැම්මම මේ lines 2 uncomment කරන්න:
 // import lsFashionImg from '../assets/LS-Fashion.webp';
