@@ -352,6 +352,153 @@
 //   );
 // }
 
+// import { useState, useEffect, useCallback } from "react";
+// import Navbar from "../components/Navbar";
+// import Hero from "../components/Hero";
+// import Projects from "../components/Projects";
+// import CaseStudySheet from "../components/CaseStudySheet";
+// import SyncxelStudio from "../components/SyncxelStudio";
+// import FlagshipSystems from "../components/FlagshipSystems";
+// import About from "../components/About";
+// import Journey from "../components/Journey";
+// import Contact from "../components/Contact";
+// import Footer from "../components/Footer";
+// import CommandPalette from "../components/CommandPalette";
+// import HireDrawer from "../components/HireDrawer";
+// import CustomCursor from "../components/CustomCursor";
+// import { ToastBanner } from "../components/MotionPrimitives";
+// import { OWNER_INFO } from "../data/portfolioData";
+
+// export default function Home() {
+//   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
+//   const [isCommandOpen, setIsCommandOpen] = useState(false);
+//   const [isHireOpen, setIsHireOpen] = useState(false);
+//   const [hirePreset, setHirePreset] = useState("Custom Web Application");
+//   const [cursorLabel, setCursorLabel] = useState("");
+//   const [toastMessage, setToastMessage] = useState("");
+
+//   const showToast = useCallback((msg) => {
+//     setToastMessage(msg);
+//     setTimeout(() => setToastMessage(""), 2600);
+//   }, []);
+
+//   const copyEmail = useCallback(() => {
+//     navigator.clipboard?.writeText(OWNER_INFO.email);
+//     showToast(`COPIED TO CLIPBOARD — ${OWNER_INFO.email}`);
+//   }, [showToast]);
+
+//   const openHireWithPreset = useCallback(
+//     (preset = "Custom Web Application") => {
+//       setHirePreset(preset);
+//       setIsHireOpen(true);
+//     },
+//     [],
+//   );
+
+//   // Global Ctrl+K / Cmd+K Command Palette Shortcut
+//   useEffect(() => {
+//     const handleKeyDown = (e) => {
+//       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+//         e.preventDefault();
+//         setIsCommandOpen((prev) => !prev);
+//       }
+//       if (e.key === "Escape") {
+//         setIsCommandOpen(false);
+//         setSelectedCaseStudy(null);
+//         setIsHireOpen(false);
+//       }
+//     };
+//     window.addEventListener("keydown", handleKeyDown);
+//     return () => window.removeEventListener("keydown", handleKeyDown);
+//   }, []);
+
+//   return (
+//     <div className="min-h-screen bg-paper text-ink relative">
+//       <CustomCursor label={cursorLabel} />
+
+//       <Navbar
+//         onOpenCommand={() => setIsCommandOpen(true)}
+//         onOpenHire={() => openHireWithPreset("Custom Web Application")}
+//         onCopyEmail={copyEmail}
+//       />
+
+//       <main>
+//         <Hero
+//           onOpenHire={() => openHireWithPreset("Custom Web Application")}
+//           onCopyEmail={copyEmail}
+//         />
+
+//         <Projects
+//           onSelectCaseStudy={(project) => setSelectedCaseStudy(project)}
+//           onCursorChange={setCursorLabel}
+//         />
+
+//         <SyncxelStudio
+//           onOpenHire={openHireWithPreset}
+//           onCursorChange={setCursorLabel}
+//         />
+
+//         <FlagshipSystems />
+
+//         <About />
+
+//         <Journey />
+
+//         <Contact
+//           onOpenHire={() => openHireWithPreset("Custom Web Application")}
+//           onCopyEmail={copyEmail}
+//         />
+//       </main>
+
+//       <Footer
+//         onOpenHire={() => openHireWithPreset("Custom Web Application")}
+//         onCopyEmail={copyEmail}
+//       />
+
+//       {/* Slide-Over Project Case Study Sheet */}
+//       <CaseStudySheet
+//         project={selectedCaseStudy}
+//         onClose={() => setSelectedCaseStudy(null)}
+//         onHireSimilar={(title) => {
+//           setSelectedCaseStudy(null);
+//           openHireWithPreset(`Similar to ${title}`);
+//         }}
+//       />
+
+//       {/* Ctrl+K Command Palette */}
+//       <CommandPalette
+//         isOpen={isCommandOpen}
+//         onClose={() => setIsCommandOpen(false)}
+//         onSelectProject={(project) => {
+//           setIsCommandOpen(false);
+//           setSelectedCaseStudy(project);
+//         }}
+//         onOpenHire={() => {
+//           setIsCommandOpen(false);
+//           openHireWithPreset("Custom Web Application");
+//         }}
+//         onCopyEmail={() => {
+//           setIsCommandOpen(false);
+//           copyEmail();
+//         }}
+//       />
+
+//       {/* Syncxel Studio / Client Inquiry Drawer */}
+//       <HireDrawer
+//         isOpen={isHireOpen}
+//         defaultService={hirePreset}
+//         onClose={() => setIsHireOpen(false)}
+//         onSuccess={() =>
+//           showToast("DISPATCH SENT — LAKSHAN WILL RESPOND SHORTLY")
+//         }
+//       />
+
+//       {/* 1-Click Copy Monochrome Toast */}
+//       <ToastBanner message={toastMessage} />
+//     </div>
+//   );
+// }
+
 import { useState, useEffect, useCallback } from "react";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
@@ -379,7 +526,7 @@ export default function Home() {
 
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(""), 2600);
+    setTimeout(() => setToastMessage(""), 2800);
   }, []);
 
   const copyEmail = useCallback(() => {
@@ -395,7 +542,6 @@ export default function Home() {
     [],
   );
 
-  // Global Ctrl+K / Cmd+K Command Palette Shortcut
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -431,6 +577,9 @@ export default function Home() {
         <Projects
           onSelectCaseStudy={(project) => setSelectedCaseStudy(project)}
           onCursorChange={setCursorLabel}
+          isPausedExternally={Boolean(
+            selectedCaseStudy || isHireOpen || isCommandOpen,
+          )}
         />
 
         <SyncxelStudio
@@ -455,7 +604,6 @@ export default function Home() {
         onCopyEmail={copyEmail}
       />
 
-      {/* Slide-Over Project Case Study Sheet */}
       <CaseStudySheet
         project={selectedCaseStudy}
         onClose={() => setSelectedCaseStudy(null)}
@@ -465,7 +613,6 @@ export default function Home() {
         }}
       />
 
-      {/* Ctrl+K Command Palette */}
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
@@ -483,17 +630,13 @@ export default function Home() {
         }}
       />
 
-      {/* Syncxel Studio / Client Inquiry Drawer */}
       <HireDrawer
         isOpen={isHireOpen}
         defaultService={hirePreset}
         onClose={() => setIsHireOpen(false)}
-        onSuccess={() =>
-          showToast("DISPATCH SENT — LAKSHAN WILL RESPOND SHORTLY")
-        }
+        onSuccess={() => showToast("DISPATCH SENT VIA EMAILJS — THANK YOU")}
       />
 
-      {/* 1-Click Copy Monochrome Toast */}
       <ToastBanner message={toastMessage} />
     </div>
   );
