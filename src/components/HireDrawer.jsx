@@ -273,7 +273,7 @@ export default function HireDrawer({
 
     const templateParams = {
       from_name: name,
-      from_email: email,
+      user_email: email,
       reply_to: email,
       service_type: service,
       timeline: timeline,
