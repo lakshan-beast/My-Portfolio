@@ -326,7 +326,7 @@ export default function HireDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
-            className="relative z-10 w-full max-w-lg bg-paper border-l border-ink h-full overflow-y-auto p-6 sm:p-8 flex flex-col justify-between">
+            className="relative z-10 w-full max-w-2xl bg-paper border-l border-ink h-full overflow-y-auto p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between border-b border-hairline pb-4 mb-6">
                 <div>
